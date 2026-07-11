@@ -19,9 +19,8 @@
 
 ### Presence Cache
 
-- High-speed, in-memory key-value store I will call it an active user directory.
+- High-speed, in-memory Redis key-value store I will call it an active user directory.
 - When a user connects, this cache records which region they are currently online in.
 
 ### Database 
-- A database for keeping user records and chat history. Each Region have it's own replica which
-  are constantly synced.
+A MySQL database for keeping user records and chat history. Each Region have its own replica which are constantly synced.
