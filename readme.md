@@ -16,13 +16,13 @@ Design a system with two regionally distributed WebSocket servers that allows cl
 - handle sudden traffic spikes.
 
 ## High Level Design
-system consist of two geographically distributed WebSocket clusters each deployed in separate region.
+System consist of two geographically distributed WebSocket clusters each deployed in separate region.
 
 Clients connects to the nearest region using the geo-based routing , which minimizes connection latency. 
 
 Each server can scale horizontally by add more WebSocket servers behind a load balancer.System is loosely coupled as a WebSocket server is stateless. our storage space is separate. Pub/Sub mechanism is separated. 
 
-if clients are connected on same region message is delivered directly. Otherwise, the message is forwarded through inter-region messaging layer. 
+If clients are connected on same region message is delivered directly. Otherwise, the message is forwarded through inter-region messaging layer. 
 
 The following diagram illustrates the major components and the flow of client connections and messages.
 
@@ -32,3 +32,10 @@ The following diagram illustrates the major components and the flow of client co
 ![Design Image](hld.png)
 
 link - https://app.eraser.io/workspace/3SvOt5cSQI2zYwGfc1SP?origin=share
+
+
+## Scalability Considerations
+
+- WebSocket servers are stateless and can be horizontally scaled by adding more servers behind each regional load balancer without changing the current Architecture.
+- Presence information is stored in Redis, enabling any WebSocket server to quickly locate connected users regardless of which server they are connected to.
+- New geographic regions can be added by deploying another WebSocket cluster and configuring GeoDNS to route users to the nearest available region without changing the current Architecture.
